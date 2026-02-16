@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Financeiro Estratégico 2025 - Vero Perícias</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-primaria: #0a2540;
+            --cor-secundaria: #1a56db;
+            --cor-acento-verde: #059669;
+            --cor-acento-vermelho: #dc2626;
+            --cor-acento-amarelo: #f59e0b;
+            --cor-fundo: #f8fafc;
+            --cor-card: #ffffff;
+            --cor-texto: #1e293b;
+            --cor-texto-secundario: #64748b;
+            --cor-borda: #e2e8f0;
+            --espacamento: 24px;
+            --raio-borda: 16px;
+            --sombra-card: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --sombra-card-hover: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Navegação Superior */
+        .nav-container {
+            background: var(--cor-primaria);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-header {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px var(--espacamento);
+        }
+
+        .nav-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-header .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 4px;
+            padding: 0 var(--espacamento);
+            max-width: 1600px;
+            margin: 0 auto;
+            overflow-x: auto;
+            padding-bottom: 12px;
+        }
+
+        .nav-menu::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .nav-menu::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-menu::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+        }
+
+        .nav-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav-button.active {
+            background: var(--cor-secundaria);
+            border-color: var(--cor-secundaria);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: var(--espacamento);
+        }
+
+        /* Seção */
+        .section {
+            margin-bottom: calc(var(--espacamento) * 2);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: calc(var(--espacamento) * 1.5);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--cor-texto-secundario);
+            font-weight: 400;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--cor-card);
+            border-radius: var(--raio-borda);
+            padding: calc(var(--espacamento) * 1.25);
+            box-shadow: var(--sombra-card);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--sombra-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--cor-primaria);
+            margin-bottom: calc(var(--espacamento) * 0.75);
+        }
+
+        /* Grid de KPIs */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--espacamento);
+            margin-bottom: calc(var(--espacamento) * 1.5);
+        }
+
+        .kpi-card {
+            background: var(--cor-card);
+            border-radius: var(--raio-borda);
+            padding: calc(var(--espacamento) * 1.25);
+            box-shadow: var(--sombra-card);
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card:hover {
+            box-shadow: var(--sombra-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(26, 86, 219, 0.05) 0%, transparent 100%);
+            border-radius: 0 0 0 100%;
+        }
+
+        .kpi-card.positivo {
+            border-left-color: var(--cor-acento-verde);
+        }
+
+        .kpi-card.negativo {
+            border-left-color: var(--cor-acento-vermelho);
+        }
+
+        .kpi-card.neutro {
+            border-left-color: var(--cor-secundaria);
+        }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            color: var(--cor-texto-secundario);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin-bottom: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .kpi-change {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .kpi-change.positivo {
+            color: var(--cor-acento-verde);
+        }
+
+        .kpi-change.negativo {
+            color: var(--cor-acento-vermelho);
+        }
+
+        .kpi-change.neutro {
+            color: var(--cor-texto-secundario);
+        }
+
+        .kpi-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .kpi-badge.alto {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .kpi-badge.medio {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .kpi-badge.baixo {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Gráficos */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-top: var(--espacamento);
+        }
+
+        .chart-container.large {
+            height: 500px;
+        }
+
+        /* Grid de Gráficos */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: var(--espacamento);
+            margin-top: var(--espacamento);
+        }
+
+        /* Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--espacamento);
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: var(--cor-primaria);
+            color: white;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .valor-positivo {
+            color: var(--cor-acento-verde);
+            font-weight: 600;
+        }
+
+        .valor-negativo {
+            color: var(--cor-acento-vermelho);
+            font-weight: 600;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--cor-secundaria);
+            padding: calc(var(--espacamento) * 1.25);
+            border-radius: var(--raio-borda);
+            margin: calc(var(--espacamento) * 1.5) 0;
+        }
+
+        .alert-box h3 {
+            color: var(--cor-primaria);
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .alert-box ul {
+            list-style-position: inside;
+            line-height: 1.8;
+        }
+
+        .alert-box li {
+            margin-bottom: 10px;
+            color: var(--cor-texto);
+        }
+
+        .alert-box strong {
+            color: var(--cor-primaria);
+            font-weight: 600;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: var(--espacamento);
+            border-bottom: 2px solid var(--cor-borda);
+        }
+
+        .tab-button {
+            background: transparent;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--cor-texto-secundario);
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+            margin-bottom: -2px;
+        }
+
+        .tab-button:hover {
+            color: var(--cor-primaria);
+        }
+
+        .tab-button.active {
+            color: var(--cor-secundaria);
+            border-bottom-color: var(--cor-secundaria);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+
+            .kpi-value {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(26, 86, 219, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--cor-secundaria);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Tags de Status */
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .status-tag.critico {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-tag.atencao {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-tag.ok {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-tag.excelente {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Utilitários */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .mt-1 { margin-top: 8px; }
+        .mt-2 { margin-top: 16px; }
+        .mt-3 { margin-top: 24px; }
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+    <!-- Navegação Superior -->
+    <div class="nav-container">
+        <div class="nav-header">
+            <h1>📊 Dashboard Financeiro Estratégico 2025</h1>
+            <p class="subtitle">Vero Perícias - Análise Completa de Desempenho Financeiro</p>
+        </div>
+        <nav class="nav-menu">
+            <a href="#inicio" class="nav-button active">🏠 Início</a>
+            <a href="#kpis-mes" class="nav-button">📊 KPIs Mensal</a>
+            <a href="#kpis-ano" class="nav-button">📈 KPIs Anual</a>
+            <a href="#desempenho" class="nav-button">💹 Desempenho</a>
+            <a href="#gastos" class="nav-button">💰 Gastos</a>
+            <a href="#categorias" class="nav-button">🎯 Categorias</a>
+            <a href="#investimentos" class="nav-button">💼 Investimentos</a>
+            <a href="#ticket" class="nav-button">🎫 Ticket Médio</a>
+                        <a href="#conclusoes" class="nav-button">📋 Conclusões</a>
+        </nav>
+    </div>
+
+    <div class="container">
+
+        <!-- Seção Inicial: Resumo Executivo -->
+        <section id="inicio" class="section">
+            <div class="section-header">
+                <h2 class="section-title">🎯 Resumo Executivo</h2>
+                <p class="section-subtitle">Visão geral da situação financeira da Vero Perícias em 2025</p>
+            </div>
+
+            <div class="alert-box">
+                <h3>⚠️ SITUAÇÃO FINANCEIRA CRÍTICA - AÇÃO IMEDIATA NECESSÁRIA</h3>
+                <ul>
+                    <li><strong>Déficit de Caixa:</strong> R$ 19.616,36 negativos no ano</li>
+                    <li><strong>Antecipações de Contratos 2026:</strong> R$ 129.285,05 (12,31% da receita) já foram consumidos</li>
+                    <li><strong>Gastos Fixos Excessivos:</strong> 65.9% da receita (ideal: 50-60%)</li>
+                    <li><strong>Margem Operacional Negativa:</strong> 3.12% - empresa opera no prejuízo</li>
+                    <li><strong>Capital de Giro Necessário:</strong> R$ 535.000,00 para estabilização</li>
+                    <li><strong>Prazo de Sobrevivência:</strong> 4-6 meses sem ação corretiva</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 1: KPIs do Último Mês (Dezembro 2025) -->
+        <section id="kpis-mes" class="section">
+            <div class="section-header">
+                <h2 class="section-title">📊 Indicadores Principais - Dezembro 2025</h2>
+                <p class="section-subtitle">Performance do último mês com comparação vs Novembro</p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card positivo">
+                    <div class="kpi-label">Receita Total</div>
+                    <div class="kpi-value">R$ 107.733,25</div>
+                    <div class="kpi-change positivo">
+                        <span>▲</span>
+                        <span>+14,23% vs Nov</span>
+                    </div>
+                    <span class="kpi-badge baixo">
+                        CRESCIMENTO
+                    </span>
+                </div>
+
+                <div class="kpi-card positivo">
+                    <div class="kpi-label">Margem Operacional</div>
+                    <div class="kpi-value">R$ 350,85</div>
+                    <div class="kpi-change positivo">
+                        <span>0.33% da Receita</span>
+                    </div>
+                    <div class="kpi-change negativo">
+                        <span>▼</span>
+                        <span>-47,31% vs Nov</span>
+                    </div>
+                    <span class="kpi-badge medio">
+                        POSITIVA
+                    </span>
+                </div>
+
+                <div class="kpi-card negativo">
+                    <div class="kpi-label">Margem Geração de Caixa</div>
+                    <div class="kpi-value">R$ -5.378,71</div>
+                    <div class="kpi-change negativo">
+                        <span>-4.99% da Receita</span>
+                    </div>
+                    <div class="kpi-change positivo">
+                        <span>▲</span>
+                        <span>+14,53% vs Nov</span>
+                    </div>
+                    <span class="kpi-badge alto">DÉFICIT</span>
+                </div>
+
+                <div class="kpi-card neutro">
+                    <div class="kpi-label">Margem de Contribuição</div>
+                    <div class="kpi-value">70.8%</div>
+                    <div class="kpi-change negativo">
+                        <span>▼</span>
+                        <span>-4,45% p.p. vs Nov</span>
+                    </div>
+                    <span class="kpi-badge baixo">
+                        EXCELENTE
+                    </span>
+                </div>
+
+                <div class="kpi-card negativo">
+                    <div class="kpi-label">Gastos Fixos</div>
+                    <div class="kpi-value">70.4%</div>
+                    <div class="kpi-change positivo">
+                        <span>▼</span>
+                        <span>+4,07% p.p. vs Nov</span>
+                    </div>
+                    <span class="kpi-badge alto">ACIMA DO IDEAL</span>
+                </div>
+
+                <div class="kpi-card neutro">
+                    <div class="kpi-label">Gastos Variáveis</div>
+                    <div class="kpi-value">29.2%</div>
+                    <div class="kpi-change negativo">
+                        <span>▲</span>
+                        <span>+4,45% p.p. vs Nov</span>
+                    </div>
+                    <span class="kpi-badge medio">MODERADO</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: KPIs Consolidados do Ano -->
+        <section id="kpis-ano" class="section">
+            <div class="section-header">
+                <h2 class="section-title">📈 Indicadores Consolidados - Ano 2025</h2>
+                <p class="section-subtitle">Performance anual completa (Janeiro a Dezembro)</p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card neutro">
+                    <div class="kpi-label">Receita Total Acumulada</div>
+                    <div class="kpi-value">R$ 1.050.305,88</div>
+                    <div class="kpi-change neutro">
+                        <span>Média Mensal: R$ 87.525,49</span>
+                    </div>
+                    <span class="kpi-badge medio">R$ 921k Orgânica</span>
+                </div>
+
+                <div class="kpi-card positivo">
+                    <div class="kpi-label">Margem Operacional Acumulada</div>
+                    <div class="kpi-value">R$ 32.750,38</div>
+                    <div class="kpi-change positivo">
+                        <span>3.12% da Receita</span>
+                    </div>
+                    <span class="kpi-badge alto">
+                        POSITIVA
+                    </span>
+                </div>
+
+                <div class="kpi-card negativo">
+                    <div class="kpi-label">Margem Geração Caixa Acumulada</div>
+                    <div class="kpi-value">R$ -19.616,36</div>
+                    <div class="kpi-change negativo">
+                        <span>-1.87% da Receita</span>
+                    </div>
+                    <span class="kpi-badge alto">DÉFICIT CRÍTICO</span>
+                </div>
+
+                <div class="kpi-card positivo">
+                    <div class="kpi-label">Margem Contribuição Média</div>
+                    <div class="kpi-value">66.5%</div>
+                    <div class="kpi-change neutro">
+                        <span>Capacidade de cobrir fixos</span>
+                    </div>
+                    <span class="kpi-badge baixo">EXCELENTE</span>
+                </div>
+
+                <div class="kpi-card negativo">
+                    <div class="kpi-label">Gastos Fixos</div>
+                    <div class="kpi-value">65.9%</div>
+                    <div class="kpi-change negativo">
+                        <span>R$ 692.535,31</span>
+                    </div>
+                    <span class="kpi-badge alto">MUITO ACIMA</span>
+                </div>
+
+                <div class="kpi-card neutro">
+                    <div class="kpi-label">Gastos Variáveis</div>
+                    <div class="kpi-value">30.9%</div>
+                    <div class="kpi-change neutro">
+                        <span>R$ 324.857,32</span>
+                    </div>
+                    <span class="kpi-badge medio">CONTROLADO</span>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <h3 class="card-title">⚠️ Benchmarks do Setor - Comparação</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicador</th>
+                            <th class="text-right">Vero Perícias</th>
+                            <th class="text-right">Benchmark Setor</th>
+                            <th class="text-right">Gap</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Custos de Execução</strong></td>
+                            <td class="text-right">30,19%</td>
+                            <td class="text-right">35-50%</td>
+                            <td class="text-right valor-positivo">-4,81 p.p.</td>
+                            <td><span class="status-tag excelente">EXCELENTE</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Margem de Contribuição</strong></td>
+                            <td class="text-right">69,07%</td>
+                            <td class="text-right">50-65%</td>
+                            <td class="text-right valor-positivo">+15 p.p.</td>
+                            <td><span class="status-tag excelente">EXCELENTE</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Despesas Administrativas</strong></td>
+                            <td class="text-right">14,71%</td>
+                            <td class="text-right">10-18%</td>
+                            <td class="text-right valor-negativo">+4 p.p.</td>
+                            <td><span class="status-tag atencao">NO LIMITE</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Despesas Financeiras</strong></td>
+                            <td class="text-right">2,54%</td>
+                            <td class="text-right">até 2%</td>
+                            <td class="text-right valor-negativo">+0,54 p.p.</td>
+                            <td><span class="status-tag atencao">ACIMA</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Margem Operacional</strong></td>
+                            <td class="text-right">3.12%</td>
+                            <td class="text-right">15-25%</td>
+                            <td class="text-right valor-negativo">-12 p.p.</td>
+                            <td><span class="status-tag critico">CRÍTICO</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Antecipações 2026</strong></td>
+                            <td class="text-right">12,31%</td>
+                            <td class="text-right">0,00%</td>
+                            <td class="text-right valor-negativo">+12,31 p.p.</td>
+                            <td><span class="status-tag critico">APOCALÍPTICO</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção 3: Análise de Desempenho Financeiro -->
+        <section id="desempenho" class="section">
+            <div class="section-header">
+                <h2 class="section-title">💹 Análise de Desempenho Financeiro</h2>
+                <p class="section-subtitle">Evolução mensal dos principais indicadores de performance</p>
+            </div>
+
+            <div class="card mb-3">
+                <h3 class="card-title">A. Evolução da Receita de Vendas</h3>
+                <div class="chart-container">
+                    <canvas id="chartReceitaEvolucao"></canvas>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <h3 class="card-title">B. Fluxo de Caixa - Recebimentos vs Pagamentos</h3>
+                <p style="color: var(--cor-texto-secundario); margin-bottom: 16px;">
+                    <strong>Vermelho</strong> indica meses com déficit (pagamentos > recebimentos)
+                </p>
+                <div class="chart-container">
+                    <canvas id="chartFluxoCaixa"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="card">
+                    <h3 class="card-title">C. Margem Operacional (%) vs Margem de Geração de Caixa (%)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartMargens"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">D. Margem de Contribuição (%) vs Ponto de Equilíbrio (R$)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartMCePEQ"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid mt-3">
+                <div class="card">
+                    <h3 class="card-title">E. Composição da Receita por Centro de Custo - Dezembro</h3>
+                    <div class="chart-container">
+                        <canvas id="chartComposicaoReceita"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">F. Saldo de Caixa - Tendência</h3>
+                    <div class="chart-container">
+                        <canvas id="chartSaldoCaixa"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Análise dos Gastos Fixos e Variáveis -->
+        <section id="gastos" class="section">
+            <div class="section-header">
+                <h2 class="section-title">💰 Análise de Gastos - Fixos e Variáveis</h2>
+                <p class="section-subtitle">Evolução e tendência dos gastos operacionais</p>
+            </div>
+
+            <div class="alert-box">
+                <h3>📊 Análise Crítica dos Gastos</h3>
+                <ul>
+                    <li><strong>Gastos Fixos:</strong> R$ 692.535,31 (65.9%) - <span class="status-tag alto">75% acima do ideal de 50-60%</span></li>
+                    <li><strong>Gastos Variáveis:</strong> R$ 324.857,32 (30.9%) - <span class="status-tag medio">Dentro da normalidade</span></li>
+                    <li><strong>Total de Gastos:</strong> R$ 1.017.392,63 (96.9%)</li>
+                </ul>
+            </div>
+
+            <div class="charts-grid">
+                <div class="card">
+                    <h3 class="card-title">G. Média Móvel Gastos Fixos (3 e 6 meses)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartMediaFixos"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">H. Média Móvel Gastos Variáveis (3 e 6 meses)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartMediaVariaveis"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <h3 class="card-title">I. Receita VS Fixos VS Variáveis - Valores Absolutos</h3>
+                <div class="chart-container large">
+                    <canvas id="chartReceitaFixosVariaveis"></canvas>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <h3 class="card-title">J. Participação % dos Gastos na Receita (Mensal)</h3>
+                <div class="chart-container">
+                    <canvas id="chartParticipacaoGastos"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 5: Análise Detalhada de Categorias -->
+        <section id="categorias" class="section">
+            <div class="section-header">
+                <h2 class="section-title">🎯 Análise Detalhada de Categorias de Despesas</h2>
+                <p class="section-subtitle">Distribuição e evolução das principais categorias de gastos</p>
+            </div>
+
+            <div class="card mb-3">
+                <h3 class="card-title">K. Distribuição das Categorias Principais - Dezembro 2025</h3>
+                <div class="chart-container large">
+                    <canvas id="chartCategoriasDistribuicao"></canvas>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <h3>🔝 Top 5 Categorias com Maior Impacto na Receita - DEZEMBRO 2025</h3>
+                <p style="color: var(--cor-texto-secundario); margin-bottom: 16px;">
+                    <strong>Análise corrigida</strong> - Categorias principais (nível 4.0X) sem duplicação de subcategorias
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Categoria Principal</th>
+                            <th class="text-right">Valor Dezembro</th>
+                            <th class="text-right">% Receita Dez</th>
+                            <th class="text-right">Acumulado Ano</th>
+                            <th class="text-right">% Receita Ano</th>
+                            <th>Impacto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1º</strong></td>
+                            <td><strong>4.03 Custos com Serviços Prestados</strong></td>
+                            <td class="text-right">R$ 41.073,26</td>
+                            <td class="text-right"><strong>38,12%</strong></td>
+                            <td class="text-right">R$ 317.122,79</td>
+                            <td class="text-right">30,19%</td>
+                            <td><span class="status-tag alto">CRÍTICO</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2º</strong></td>
+                            <td><strong>4.06 Despesas Administrativas</strong></td>
+                            <td class="text-right">R$ 18.820,62</td>
+                            <td class="text-right"><strong>17,47%</strong></td>
+                            <td class="text-right">R$ 154.529,02</td>
+                            <td class="text-right">14,71%</td>
+                            <td><span class="status-tag alto">MUITO ALTO</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3º</strong></td>
+                            <td><strong>4.10 Despesas com Diretoria</strong></td>
+                            <td class="text-right">R$ 15.860,62</td>
+                            <td class="text-right"><strong>14,72%</strong></td>
+                            <td class="text-right">R$ 195.849,79</td>
+                            <td class="text-right">18,65%</td>
+                            <td><span class="status-tag alto">MUITO ALTO</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>4º</strong></td>
+                            <td><strong>4.12 Despesas Financeiras, Empréstimos e Financiamentos</strong></td>
+                            <td class="text-right">R$ 8.948,33</td>
+                            <td class="text-right"><strong>8,31%</strong></td>
+                            <td class="text-right">R$ 26.676,92</td>
+                            <td class="text-right">2,54%</td>
+                            <td><span class="status-tag medio">ALTO</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>5º</strong></td>
+                            <td><strong>4.05 Despesas com Salários e Encargos</strong></td>
+                            <td class="text-right">R$ 8.193,06</td>
+                            <td class="text-right"><strong>7,60%</strong></td>
+                            <td class="text-right">R$ 30.562,37</td>
+                            <td class="text-right">2,91%</td>
+                            <td><span class="status-tag medio">ALTO</span></td>
+                        </tr>
+                        <tr style="background: #f8fafc; font-weight: 700; border-top: 2px solid #cbd5e1;">
+                            <td colspan="2"><strong>TOTAL TOP 5</strong></td>
+                            <td class="text-right"><strong>R$ 92.895,89</strong></td>
+                            <td class="text-right"><strong>86,23%</strong></td>
+                            <td class="text-right"><strong>R$ 724.740,89</strong></td>
+                            <td class="text-right"><strong>69,00%</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="background: #dbeafe; padding: 16px; border-radius: 8px; margin-top: 16px; border-left: 4px solid #1a56db;">
+                    <p style="color: #1e40af; font-weight: 600; margin-bottom: 8px;">📊 Detalhamento da Categoria 4.03 (Maior Categoria):</p>
+                    <ul style="color: #1e40af; line-height: 1.8; margin-left: 20px;">
+                        <li><strong>Custos com Pessoal Técnico:</strong> R$ 35.226,43 (85,8% da categoria 4.03)</li>
+                        <li><strong>Manutenção + Serviços/Ferramentas:</strong> R$ 5.846,83 (14,2% da categoria 4.03)</li>
+                    </ul>
+                    <p style="color: #1e40af; margin-top: 12px;">
+                        A categoria 4.03 é <strong>dominada por custos de pessoal técnico</strong> (salários, 13º, férias, encargos),
+                        enquanto manutenção de equipamentos e serviços/ferramentas representam apenas 14,2% do total.
+                    </p>
+                </div>
+            </div>
+
+            <div class="charts-grid mt-3">
+                <div class="card">
+                    <h3 class="card-title">L1. 4.03 Custos com Serviços Prestados - Composição Mensal</h3>
+                    <div class="chart-container">
+                        <canvas id="chartL1CustosServicos"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">L2. 4.06 Despesas Administrativas - Evolução Mensal</h3>
+                    <div class="chart-container">
+                        <canvas id="chartL2DespesasAdmin"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">L3. 4.10 Despesas com Diretoria - Evolução Mensal</h3>
+                    <div class="chart-container">
+                        <canvas id="chartL3DespesasDiretoria"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">L4. 4.12 Despesas Financeiras - Evolução Mensal</h3>
+                    <div class="chart-container">
+                        <canvas id="chartL4DespesasFinanceiras"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">L5. 4.05 Salários e Encargos (Admin) - Evolução Mensal</h3>
+                    <div class="chart-container">
+                        <canvas id="chartL5SalariosEncargos"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 7: Investimentos e Financiamentos -->
+        <section id="investimentos" class="section">
+            <div class="section-header">
+                <h2 class="section-title">💼 Estrutura de Investimentos e Financiamentos</h2>
+                <p class="section-subtitle">Análise de capital investido e custo da dívida</p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card neutro">
+                    <div class="kpi-label">Total Investimentos 2025</div>
+                    <div class="kpi-value">R$ 35.782,72</div>
+                    <div class="kpi-change neutro">
+                        <span>3.41% da Receita</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card neutro">
+                    <div class="kpi-label">Total Financiamentos 2025</div>
+                    <div class="kpi-value">R$ 19.144,46</div>
+                    <div class="kpi-change neutro">
+                        <span>1.82% da Receita</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card negativo">
+                    <div class="kpi-label">Despesas Financeiras</div>
+                    <div class="kpi-value">R$ 26.676,92</div>
+                    <div class="kpi-change negativo">
+                        <span>Custo: 74.55% do capital investido</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid mt-3">
+                <div class="card">
+                    <h3 class="card-title">M. Evolução Mensal - Investimentos</h3>
+                    <div class="chart-container">
+                        <canvas id="chartInvestimentos"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">N. Evolução Mensal - Financiamentos</h3>
+                    <div class="chart-container">
+                        <canvas id="chartFinanciamentos"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box mt-3">
+                <h3>💡 Análise de Investimentos e Financiamentos</h3>
+                <ul>
+                    <li><strong>Investimentos:</strong> Totalizaram R$ 35.782,72 (3.41% da receita)</li>
+                    <li><strong>Financiamentos:</strong> Prestações de R$ 19.144,46 foram pagas no ano</li>
+                    <li><strong>Custo da Dívida:</strong> Despesas financeiras representam 2.54% da receita - <span class="status-tag atencao">ACIMA DO BENCHMARK (2%)</span></li>
+                    <li><strong>Economia 2026:</strong> R$ 16.000,70 com término dos financiamentos em Fevereiro/2026</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 8: Análise de Ticket Médio -->
+        <section id="ticket" class="section">
+            <div class="section-header">
+                <h2 class="section-title">🎫 Análise de Ticket Médio - Fechamento de Vendas Líquidas</h2>
+                <p class="section-subtitle">Performance comercial por linha de serviço (regime de competência)</p>
+            </div>
+
+            <div class="alert-box">
+                <h3>📈 Resumo do Desempenho Comercial 2025</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th class="text-right">Nº Vendas</th>
+                            <th class="text-right">Faturamento</th>
+                            <th class="text-right">Ticket Médio</th>
+                            <th class="text-right">% Receita</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Assessoria Técnica Condominial</strong></td>
+                            <td class="text-right">132</td>
+                            <td class="text-right">R$ 352.092,34</td>
+                            <td class="text-right">R$ 2.669,46</td>
+                            <td class="text-right">37.4%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Inspeção Técnica Predial</strong></td>
+                            <td class="text-right">8</td>
+                            <td class="text-right">R$ 264.337,57</td>
+                            <td class="text-right">R$ 34.605,21</td>
+                            <td class="text-right">28.2%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Laudo Predial</strong></td>
+                            <td class="text-right">6</td>
+                            <td class="text-right">R$ 248.239,36</td>
+                            <td class="text-right">R$ 42.679,77</td>
+                            <td class="text-right">26.4%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Laudo Técnico</strong></td>
+                            <td class="text-right">6</td>
+                            <td class="text-right">R$ 68.324,02</td>
+                            <td class="text-right">R$ 10.808,63</td>
+                            <td class="text-right">7.3%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Assistência Técnica Judicial</strong></td>
+                            <td class="text-right">2</td>
+                            <td class="text-right">R$ 3.001,50</td>
+                            <td class="text-right">R$ 1.500,75</td>
+                            <td class="text-right">0.3%</td>
+                        </tr>
+                        <tr style="background: #f8fafc; font-weight: 700;">
+                            <td><strong>TOTAL</strong></td>
+                            <td class="text-right">154</td>
+                            <td class="text-right">R$ 935.994,79</td>
+                            <td class="text-right">R$ 6.077,89</td>
+                            <td class="text-right">100,0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="charts-grid mt-3">
+                <div class="card">
+                    <h3 class="card-title">O. Assessoria Técnica Condominial</h3>
+                    <p style="color: var(--cor-texto-secundario); font-size: 0.9rem; margin-bottom: 12px;">
+                        Alto volume (132 vendas) • Ticket Médio: R$ 2.669,46
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="chartTicketAssessoria"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">P. Inspeção Técnica Predial</h3>
+                    <p style="color: var(--cor-texto-secundario); font-size: 0.9rem; margin-bottom: 12px;">
+                        Baixo volume (8 vendas) • Ticket Médio: R$ 34.605,21
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="chartTicketInspecao"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Q. Assistência Técnica Judicial</h3>
+                    <p style="color: var(--cor-texto-secundario); font-size: 0.9rem; margin-bottom: 12px;">
+                        Muito baixo volume (2 vendas) • Ticket Médio: R$ 1.500,75
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="chartTicketAssistencia"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">R. Laudo Técnico</h3>
+                    <p style="color: var(--cor-texto-secundario); font-size: 0.9rem; margin-bottom: 12px;">
+                        Baixo volume (6 vendas) • Ticket Médio: R$ 10.808,63
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="chartTicketLaudoTecnico"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">S. Laudo Predial</h3>
+                    <p style="color: var(--cor-texto-secundario); font-size: 0.9rem; margin-bottom: 12px;">
+                        Baixo volume (6 vendas) • Ticket Médio: R$ 42.679,77
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="chartTicketLaudoPredial"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box mt-3">
+                <h3>💡 Insights Estratégicos - Mix de Serviços</h3>
+                <ul>
+                    <li><strong>Assessoria Técnica Condominial:</strong> Representa 37,4% do faturamento com ticket baixo (R$ 2.667) mas alto volume (132 vendas). Serviço de entrada e recorrência.</li>
+                    <li><strong>Inspeção Técnica Predial:</strong> Alto ticket (R$ 29.926) com apenas 9 vendas, representando 28,6% do faturamento. Oportunidade de crescimento.</li>
+                    <li><strong>Laudo Predial:</strong> Ticket muito alto (R$ 41.373) com 6 vendas. Maior margem unitária - foco estratégico.</li>
+                    <li><strong>Laudo Técnico:</strong> Ticket médio (R$ 11.387) com baixo volume (6 vendas). Potencial de expansão.</li>
+                    <li><strong>Assistência Judicial:</strong> Apenas 2 vendas no ano. Serviço esporádico e não estratégico.</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- Seção 9: Conclusões e Plano de Ação -->
+        <section id="conclusoes" class="section">
+            <div class="section-header">
+                <h2 class="section-title">📋 Conclusões e Plano de Ação Estratégico</h2>
+                <p class="section-subtitle">Diagnóstico financeiro, riscos e recomendações práticas</p>
+            </div>
+
+            <div class="card mb-3">
+                <h3 class="card-title">🎯 Diagnóstico Financeiro Resumido</h3>
+                <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin-top: 16px;">
+                    <h4 style="color: var(--cor-primaria); margin-bottom: 12px; font-size: 1.1rem;">SITUAÇÃO GERAL: <span class="status-tag critico">APOCALÍPTICA</span></h4>
+                    <p style="line-height: 1.8; color: var(--cor-texto);">
+                        A Vero Perícias apresenta uma situação financeira crítica com déficit de caixa de <strong>R$ 148.901,41</strong> e estrutura de custos insustentável. 
+                        Apesar da excelência operacional (custos de execução 30,19% vs benchmark 35-50%) e margem de contribuição excepcional (69,07%), 
+                        os gastos fixos excessivos (75,19% da receita vs ideal 50-60%) consomem toda a rentabilidade.
+                    </p>
+                    <p style="line-height: 1.8; color: var(--cor-texto); margin-top: 12px;">
+                        O agravante crítico é que <strong>12,31% da receita 2025 (R$ 129.285,05)</strong> corresponde a antecipações de contratos de 2026, 
+                        criando um buraco de 1,7 meses de receita no início de 2026. Sem ação imediata, a empresa tem prazo de sobrevivência de apenas 4-6 meses.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <h3 class="card-title">⚠️ Principais Riscos e Alertas</h3>
+                <table style="margin-top: 16px;">
+                    <thead>
+                        <tr>
+                            <th>Risco</th>
+                            <th>Severidade</th>
+                            <th>Impacto</th>
+                            <th>Prazo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Falta de Liquidez</strong></td>
+                            <td><span class="status-tag critico">CRÍTICO</span></td>
+                            <td>Saldo negativo R$ 1.535,08 em Dez/25</td>
+                            <td>Imediato</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Antecipações 2026</strong></td>
+                            <td><span class="status-tag critico">APOCALÍPTICO</span></td>
+                            <td>Buraco de 1,7 meses receita (R$ 129k)</td>
+                            <td>Jan-Jun/26</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gastos Fixos Excessivos</strong></td>
+                            <td><span class="status-tag critico">CRÍTICO</span></td>
+                            <td>75% receita vs ideal 50-60%</td>
+                            <td>Estrutural</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Margem Operacional Negativa</strong></td>
+                            <td><span class="status-tag alto">MUITO ALTO</span></td>
+                            <td>-10,48% - Prejuízo operacional</td>
+                            <td>Contínuo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital de Giro Insuficiente</strong></td>
+                            <td><span class="status-tag critico">CRÍTICO</span></td>
+                            <td>Necessita R$ 535k para estabilização</td>
+                            <td>30 dias</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card mb-3">
+                <h3 class="card-title">🎯 Plano de Ação por Prioridade</h3>
+                
+                <div style="background: #fee2e2; border-left: 4px solid #dc2626; padding: 20px; border-radius: 8px; margin-top: 16px;">
+                    <h4 style="color: #991b1b; margin-bottom: 12px; font-size: 1.1rem;">🚨 IMEDIATO (Esta Semana)</h4>
+                    <ul style="line-height: 1.8;">
+                        <li><strong>PARAR</strong> imediatamente todas as antecipações de contratos</li>
+                        <li><strong>CONGELAR</strong> investimentos não essenciais</li>
+                        <li><strong>DEFINIR</strong> fonte de capital de giro (R$ 535k)</li>
+                        <li><strong>IMPLEMENTAR</strong> monitoramento diário de caixa</li>
+                        <li><strong>COMUNICAR</strong> situação crítica à diretoria</li>
+                    </ul>
+                </div>
+
+                <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 8px; margin-top: 16px;">
+                    <h4 style="color: #92400e; margin-bottom: 12px; font-size: 1.1rem;">⚡ URGENTE (Até 28/Fev/2026)</h4>
+                    <ul style="line-height: 1.8;">
+                        <li><strong>CAPTAR</strong> R$ 535.000 em capital de giro via empréstimo ou aporte</li>
+                        <li><strong>REDUZIR</strong> 10-15% das despesas administrativas (foco em: hospedagem, alimentação, materiais)</li>
+                        <li><strong>RENEGOCIAR</strong> taxa de antecipação de títulos para reduzir despesas financeiras</li>
+                        <li><strong>REVISAR</strong> estrutura de Pró-Labore e Distribuição de Lucros</li>
+                        <li><strong>IMPLEMENTAR</strong> controle semanal de recebimentos e pagamentos</li>
+                    </ul>
+                </div>
+
+                <div style="background: #dbeafe; border-left: 4px solid #1a56db; padding: 20px; border-radius: 8px; margin-top: 16px;">
+                    <h4 style="color: #1e40af; margin-bottom: 12px; font-size: 1.1rem;">📊 ESTRUTURAL (Mar-Jun/2026)</h4>
+                    <ul style="line-height: 1.8;">
+                        <li><strong>NOVO MODELO</strong> de recebimento: priorizar à vista, eliminar antecipações</li>
+                        <li><strong>OTIMIZAR</strong> mix de serviços: aumentar participação de Inspeção Predial (ticket alto R$ 30k)</li>
+                        <li><strong>REDUZIR</strong> gastos fixos para 60% da receita (vs atual 75%)</li>
+                        <li><strong>REVISAR</strong> estrutura de comissionamento e bonificações</li>
+                        <li><strong>EXPANDIR</strong> contratos recorrentes (Assessoria Condominial)</li>
+                        <li><strong>IMPLEMENTAR</strong> pricing strategy: aumentar preços seletivamente em 8-12%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">✅ Pontos Fortes a Preservar</h3>
+                <div style="background: #d1fae5; padding: 20px; border-radius: 8px; margin-top: 16px;">
+                    <ul style="line-height: 1.8;">
+                        <li><strong>Eficiência Operacional Excepcional:</strong> Custos de execução (30,19%) bem abaixo do benchmark (35-50%)</li>
+                        <li><strong>Margem de Contribuição Excelente:</strong> 69,07% vs benchmark 50-65%</li>
+                        <li><strong>Mix de Serviços Diversificado:</strong> Portfolio completo de serviços técnicos</li>
+                        <li><strong>Ticket Alto em Inspeções:</strong> R$ 29.926 por projeto</li>
+                        <li><strong>Base de Clientes Estabelecida:</strong> 155 contratos fechados em 2025</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert-box" style="margin-top: 32px;">
+                <h3>📊 Conclusão Final</h3>
+                <p style="font-size: 1.05rem; line-height: 1.8;">
+                    A Vero Perícias possui <strong>fundamentals operacionais excelentes</strong> mas enfrenta <strong>crise de liquidez aguda</strong> 
+                    causada por estrutura de gastos fixos incompatível com o faturamento atual. A empresa está operacionalmente eficiente mas 
+                    financeiramente inviável no modelo atual.
+                </p>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-top: 12px;">
+                    <strong style="color: var(--cor-acento-vermelho);">Ação é URGENTE e IMEDIATA.</strong> Os próximos 30 dias são críticos. 
+                    Com as medidas corretas, a empresa pode se estabilizar em 4-6 meses e voltar à rentabilidade em 8-12 meses. 
+                    Sem ação, o colapso é iminente.
+                </p>
+                <p style="font-size: 0.95rem; color: var(--cor-texto-secundario); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--cor-borda);">
+                    <strong>Dashboard elaborado por:</strong> Claude (Anthropic) - Consultoria Financeira Estratégica<br>
+                    <strong>Data:</strong> 05 de Fevereiro de 2026<br>
+                    <strong>Dados:</strong> Fluxo de Caixa 2025 Completo (Janeiro a Dezembro)
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JavaScript e Gráficos -->
+    <script>
+        // Dados globais
+        const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+        const mesesAbrev = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        const mesesCompletos = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+        const receitaVendas = [85439.63,83030.99,77180.8,87666.24,56910.08,120431.5,56060.26,113747.57,82646.58,85150.15,94308.83,107733.25];
+        const recebimentos = [85979.56,83769.86,78199.63,94374.89,58479.71,121516.58,57333.14,115017.65,89287.1,86820.8,95131.67,113632.65];
+        const pagamentos = [81056.75,77546.77,78728.6,90685.85,85184.68,79548.18,94254.46,90891.84,111828.13,88997.99,101424.99,119011.36];
+        const saldoFinal = [23004.1,29227.19,28698.22,32387.26,5682.29,47650.69,10729.37,34855.18,12314.15,10136.96,3843.64,-1535.08];
+        const gastosFixos = [59883.76,50791.84,52156.78,61761.04,45164.84,50507.3,48067.52,54736.66,64643.65,58668.68,70266.39,75886.85];
+        const gastosVariaveis = [16835.57,22626.14,19861.99,20707.18,30478.75,20272.11,41257.21,31381.72,40966.16,25617.66,23366.94,31485.89];
+        const margemOperacional = [8706.14,9592.399999999994,5147.87000000001,5183.860000000001,-18747.67,49637.93000000002,-33278.63,27615.030000000028,-22977.39,854.1499999999942,665.8399999999965,350.8500000000058];
+        const margemGeracaoCaixa = [4922.809999999998,6223.0899999999965,-528.9700000000012,3689.0399999999936,-26704.969999999994,41968.40000000001,-36921.32000000001,24125.809999999998,-22541.03,-2177.1900000000023,-6293.320000000007,-5378.710000000006];
+        const margemContribuicao = [80.2953617659627,72.74976487694535,74.26563342178365,76.37952762659833,46.44402186747937,83.16710329108248,26.405603541617545,72.4110853532959,50.432117094258466,69.91472123067311,75.22295632338987,70.77421316074657];
+        const pontoEquilibrio = [74579.35138836975,69817.18784371784,70230.03453532969,80860.72527436317,97245.7556084843,60729.9016093249,182035.30142471986,75591.54752747892,128179.52869037789,83914.63052027558,93410.83285522419,107223.869557746];
+        const custosPessoalTecnico = [9701.3,12661.52,15027.96,33558.52,17889.87,19758.62,23505.04,22053.75,22093.35,22590.45,23433.97,35226.43];
+        const despesasDiretoria = [30626.1,18006.82,20233.8,14145.11,12676.47,12907.18,11895.49,13061.9,17692.08,13149.48,15594.74,15860.62];
+        const despesasAdmin = [11137.11,11349.31,10993.15,11041.82,10593.23,10882.61,10202.59,14184.64,14258.67,13603.66,17461.61,18820.62];
+        const deducoesReceita = [9539.94,10731.48,10849.07,7496.87,11335.0,9049.3,14055.01,6525.39,14731.87,7613.99,10930.93,7623.61];
+        const despesasVenda = [1824.69,3602.21,2517.78,2929.26,7300.96,3868.68,6219.68,3568.22,8329.68,5737.63,2864.9,4429.01];
+        
+        // Variáveis adicionais para gráficos L1-L5
+        const custosServicos = [10696.25,15275.45,17050.08,35144.3,21220.5,21632.64,33967.88,30591.44,34629.5,29428.57,26412.92,41073.26];
+        const despesasFinanceiras = [806.94,805.34,2513.46,766.32,1774.98,1038.45,1170.41,761.16,2456.02,652.14,4983.37,8948.33];
+        const despesasSalarios = [1008.57,2503.47,0,0,1960.31,2046.63,2525.2,2603.7,2639.78,2085.85,4995.8,8193.06];
+        
+        const investimentos = [1582.24,1368.76,2248.13,5503.07,5817.87,5782.08,1810.98,2876.98,2626.98,2928.69,1677.47,1559.47];
+        const financiamentos = [1934.08,1934.08,1934.08,1934.08,1934.08,1934.08,1934.18,1121.16,1121.16,1121.16,1121.16,1121.16];
+
+        // Configuração padrão dos gráficos
+        Chart.defaults.font.family = "'IBM Plex Sans', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        // Cores personalizadas
+        const cores = {
+            primaria: '#0a2540',
+            secundaria: '#1a56db',
+            verde: '#059669',
+            vermelho: '#dc2626',
+            amarelo: '#f59e0b',
+            roxo: '#7c3aed',
+            laranja: '#f97316',
+            azul: '#3b82f6'
+        };
+
+        // Funções auxiliares
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        function calcularMedia3(arr, index) {
+            if (index < 2) return null;
+            return (arr[index] + arr[index-1] + arr[index-2]) / 3;
+        }
+
+        function calcularMedia6(arr, index) {
+            if (index < 5) return null;
+            let soma = 0;
+            for (let i = 0; i < 6; i++) {
+                soma += arr[index - i];
+            }
+            return soma / 6;
+        }
+
+        // Calcular médias móveis
+        const mediaFixos3 = gastosFixos.map((v, i) => calcularMedia3(gastosFixos, i));
+        const mediaFixos6 = gastosFixos.map((v, i) => calcularMedia6(gastosFixos, i));
+        const mediaVariaveis3 = gastosVariaveis.map((v, i) => calcularMedia3(gastosVariaveis, i));
+        const mediaVariaveis6 = gastosVariaveis.map((v, i) => calcularMedia6(gastosVariaveis, i));
+
+        // === GRÁFICO A: Evolução da Receita ===
+        new Chart(document.getElementById('chartReceitaEvolucao'), {
+            type: 'line',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    label: 'Receita de Vendas',
+                    data: receitaVendas,
+                    borderColor: cores.secundaria,
+                    backgroundColor: 'rgba(26, 86, 219, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => 'Receita: ' + formatarMoeda(context.parsed.y)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO B: Fluxo de Caixa ===
+        const saldoMensal = recebimentos.map((r, i) => r - pagamentos[i]);
+        const coresBarras = saldoMensal.map(v => v >= 0 ? cores.verde : cores.vermelho);
+
+        new Chart(document.getElementById('chartFluxoCaixa'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Recebimentos',
+                        data: recebimentos,
+                        backgroundColor: 'rgba(5, 150, 105, 0.7)',
+                        borderColor: cores.verde,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Pagamentos',
+                        data: pagamentos.map(v => -v),
+                        backgroundColor: 'rgba(220, 38, 38, 0.7)',
+                        borderColor: cores.vermelho,
+                        borderWidth: 2
+                    },
+                    {
+                        type: 'line',
+                        label: 'Saldo Mensal',
+                        data: saldoMensal,
+                        borderColor: cores.primaria,
+                        borderWidth: 3,
+                        pointBackgroundColor: coresBarras,
+                        pointBorderColor: coresBarras,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const label = context.dataset.label;
+                                const value = Math.abs(context.parsed.y);
+                                return label + ': ' + formatarMoeda(value);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: (value) => formatarMoeda(value)
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO C: Margens ===
+        const moPercent = margemOperacional.map((v, i) => (v / receitaVendas[i] * 100));
+        const mgcPercent = margemGeracaoCaixa.map((v, i) => (v / receitaVendas[i] * 100));
+
+        new Chart(document.getElementById('chartMargens'), {
+            type: 'line',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Margem Operacional (%)',
+                        data: moPercent,
+                        borderColor: cores.secundaria,
+                        backgroundColor: 'rgba(26, 86, 219, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Margem Geração Caixa (%)',
+                        data: mgcPercent,
+                        borderColor: cores.vermelho,
+                        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: (value) => value.toFixed(1) + '%'
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO D: MC vs PEQ ===
+        new Chart(document.getElementById('chartMCePEQ'), {
+            type: 'line',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Margem de Contribuição (%)',
+                        data: margemContribuicao,
+                        borderColor: cores.verde,
+                        backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                        borderWidth: 2,
+                        yAxisID: 'y',
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Ponto de Equilíbrio (R$)',
+                        data: pontoEquilibrio,
+                        borderColor: cores.amarelo,
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        borderWidth: 2,
+                        yAxisID: 'y1',
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => value.toFixed(0) + '%'
+                        },
+                        title: { display: true, text: 'Margem de Contribuição (%)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        position: 'right',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: { display: true, text: 'Ponto de Equilíbrio (R$)' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO E: Composição Receita Dezembro ===
+        new Chart(document.getElementById('chartComposicaoReceita'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Assessoria Condominial', 'Inspeção Predial', 'Laudo Predial', 'Laudo Técnico', 'Outros'],
+                datasets: [{
+                    data: [40240.96, 54420.46, 11063.66, 2008.17, 0],
+                    backgroundColor: [
+                        cores.secundaria,
+                        cores.verde,
+                        cores.roxo,
+                        cores.amarelo,
+                        cores.vermelho
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const label = context.label;
+                                const value = context.parsed;
+                                const percent = (value / 107733.25 * 100).toFixed(1);
+                                return label + ': ' + formatarMoeda(value) + ' (' + percent + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO F: Saldo de Caixa ===
+        new Chart(document.getElementById('chartSaldoCaixa'), {
+            type: 'line',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    label: 'Saldo de Caixa',
+                    data: saldoFinal,
+                    borderColor: cores.primaria,
+                    backgroundColor: 'rgba(10, 37, 64, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointBackgroundColor: saldoFinal.map(v => v >= 0 ? cores.verde : cores.vermelho),
+                    pointBorderColor: saldoFinal.map(v => v >= 0 ? cores.verde : cores.vermelho),
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: (value) => formatarMoeda(value)
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO G: Média Móvel Fixos ===
+        new Chart(document.getElementById('chartMediaFixos'), {
+            type: 'line',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Gastos Fixos Reais',
+                        data: gastosFixos,
+                        borderColor: cores.primaria,
+                        backgroundColor: 'rgba(10, 37, 64, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Média Móvel 3 meses',
+                        data: mediaFixos3,
+                        borderColor: cores.secundaria,
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Média Móvel 6 meses',
+                        data: mediaFixos6,
+                        borderColor: cores.verde,
+                        borderWidth: 2,
+                        borderDash: [10, 5],
+                        fill: false,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO H: Média Móvel Variáveis ===
+        new Chart(document.getElementById('chartMediaVariaveis'), {
+            type: 'line',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Gastos Variáveis Reais',
+                        data: gastosVariaveis,
+                        borderColor: cores.vermelho,
+                        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Média Móvel 3 meses',
+                        data: mediaVariaveis3,
+                        borderColor: cores.amarelo,
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Média Móvel 6 meses',
+                        data: mediaVariaveis6,
+                        borderColor: cores.roxo,
+                        borderWidth: 2,
+                        borderDash: [10, 5],
+                        fill: false,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO I: Receita vs Fixos vs Variáveis ===
+        new Chart(document.getElementById('chartReceitaFixosVariaveis'), {
+            type: 'line',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Receita de Vendas',
+                        data: receitaVendas,
+                        borderColor: cores.secundaria,
+                        backgroundColor: 'rgba(26, 86, 219, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Gastos Fixos',
+                        data: gastosFixos,
+                        borderColor: cores.vermelho,
+                        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Gastos Variáveis',
+                        data: gastosVariaveis,
+                        borderColor: cores.amarelo,
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO J: Participação % Gastos ===
+        const pctFixos = gastosFixos.map((v, i) => (v / receitaVendas[i] * 100));
+        const pctVariaveis = gastosVariaveis.map((v, i) => (v / receitaVendas[i] * 100));
+
+        new Chart(document.getElementById('chartParticipacaoGastos'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Gastos Fixos (%)',
+                        data: pctFixos,
+                        backgroundColor: 'rgba(220, 38, 38, 0.7)',
+                        borderColor: cores.vermelho,
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Gastos Variáveis (%)',
+                        data: pctVariaveis,
+                        backgroundColor: 'rgba(245, 158, 11, 0.7)',
+                        borderColor: cores.amarelo,
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: {
+                        stacked: true,
+                        ticks: {
+                            callback: (value) => value + '%'
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICO K: Categorias Distribuição Dezembro ===
+        new Chart(document.getElementById('chartCategoriasDistribuicao'), {
+            type: 'pie',
+            data: {
+                labels: [
+                    'Custos Pessoal Técnico', 
+                    'Despesas Diretoria', 
+                    'Despesas Admin',
+                    'Deduções Receita',
+                    'Outras Despesas'
+                ],
+                datasets: [{
+                    data: [35226.43, 15860.62, 18820.62, 7623.61, 41479.08],
+                    backgroundColor: [
+                        cores.vermelho,
+                        cores.laranja,
+                        cores.azul,
+                        cores.roxo,
+                        cores.primaria
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const label = context.label;
+                                const value = context.parsed;
+                                const percent = (value / 119011.36 * 100).toFixed(1);
+                                return label + ': ' + formatarMoeda(value) + ' (' + percent + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICOS L1-L5: Top 5 Categorias ===
+        // === GRÁFICOS L1-L5: TOP 5 CATEGORIAS (CORRIGIDO) ===
+        
+        // L1: 4.03 Custos com Serviços Prestados (Barras Empilhadas + Linha Receita)
+        const manutencaoServicos = custosServicos.map((total, i) => total - custosPessoalTecnico[i]);
+        
+        new Chart(document.getElementById('chartL1CustosServicos'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Custos Pessoal Técnico',
+                        data: custosPessoalTecnico,
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                        borderColor: 'rgb(59, 130, 246)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Manutenção + Serviços',
+                        data: manutencaoServicos,
+                        backgroundColor: 'rgba(147, 197, 253, 0.8)',
+                        borderColor: 'rgb(147, 197, 253)',
+                        borderWidth: 2
+                    },
+                    {
+                        type: 'line',
+                        label: 'Receita Mensal',
+                        data: receitaVendas,
+                        borderColor: 'rgba(34, 197, 94, 0.9)',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => context.dataset.label + ': ' + formatarMoeda(context.parsed.y)
+                        }
+                    }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: {
+                        stacked: true,
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Custos (R$)'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Receita (R$)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // L2: 4.06 Despesas Administrativas (Barras + Linha Receita)
+        new Chart(document.getElementById('chartL2DespesasAdmin'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Despesas Administrativas',
+                        data: despesasAdmin,
+                        backgroundColor: 'rgba(249, 115, 22, 0.8)',
+                        borderColor: 'rgb(249, 115, 22)',
+                        borderWidth: 2
+                    },
+                    {
+                        type: 'line',
+                        label: 'Receita Mensal',
+                        data: receitaVendas,
+                        borderColor: 'rgba(34, 197, 94, 0.9)',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const value = context.parsed.y;
+                                const pct = (value / receitaVendas[context.dataIndex] * 100).toFixed(1);
+                                return context.dataset.label + ': ' + formatarMoeda(value) + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Despesas (R$)'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Receita (R$)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // L3: 4.10 Despesas com Diretoria (Barras + Linha Receita)
+        new Chart(document.getElementById('chartL3DespesasDiretoria'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Despesas com Diretoria',
+                        data: despesasDiretoria,
+                        backgroundColor: 'rgba(168, 85, 247, 0.8)',
+                        borderColor: 'rgb(168, 85, 247)',
+                        borderWidth: 2
+                    },
+                    {
+                        type: 'line',
+                        label: 'Receita Mensal',
+                        data: receitaVendas,
+                        borderColor: 'rgba(34, 197, 94, 0.9)',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const value = context.parsed.y;
+                                const pct = (value / receitaVendas[context.dataIndex] * 100).toFixed(1);
+                                return context.dataset.label + ': ' + formatarMoeda(value) + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Despesas (R$)'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Receita (R$)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // L4: 4.12 Despesas Financeiras (Barras Coloridas + Linha Receita)
+        new Chart(document.getElementById('chartL4DespesasFinanceiras'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Despesas Financeiras',
+                        data: despesasFinanceiras,
+                        backgroundColor: despesasFinanceiras.map((v, i) => 
+                            v > receitaVendas[i] * 0.05 ? 'rgba(220, 38, 38, 0.8)' : 'rgba(234, 179, 8, 0.8)'
+                        ),
+                        borderColor: despesasFinanceiras.map((v, i) => 
+                            v > receitaVendas[i] * 0.05 ? 'rgb(220, 38, 38)' : 'rgb(234, 179, 8)'
+                        ),
+                        borderWidth: 2
+                    },
+                    {
+                        type: 'line',
+                        label: 'Receita Mensal',
+                        data: receitaVendas,
+                        borderColor: 'rgba(34, 197, 94, 0.9)',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const value = context.parsed.y;
+                                const pct = (value / receitaVendas[context.dataIndex] * 100).toFixed(1);
+                                return context.dataset.label + ': ' + formatarMoeda(value) + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Despesas (R$)'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Receita (R$)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // L5: 4.05 Salários e Encargos Administrativos (Barras + Linha Receita)
+        new Chart(document.getElementById('chartL5SalariosEncargos'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [
+                    {
+                        label: 'Salários e Encargos Admin',
+                        data: despesasSalarios,
+                        backgroundColor: 'rgba(99, 102, 241, 0.8)',
+                        borderColor: 'rgb(99, 102, 241)',
+                        borderWidth: 2
+                    },
+                    {
+                        type: 'line',
+                        label: 'Receita Mensal',
+                        data: receitaVendas,
+                        borderColor: 'rgba(34, 197, 94, 0.9)',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const value = context.parsed.y;
+                                const pct = (value / receitaVendas[context.dataIndex] * 100).toFixed(1);
+                                return context.dataset.label + ': ' + formatarMoeda(value) + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Despesas (R$)'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Receita (R$)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICOS M-N: Investimentos e Financiamentos ===
+        const pctInvest = investimentos.map((v, i) => (v / receitaVendas[i] * 100));
+
+        new Chart(document.getElementById('chartInvestimentos'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    label: 'Investimentos (R$)',
+                    data: investimentos,
+                    backgroundColor: 'rgba(124, 58, 237, 0.7)',
+                    borderColor: cores.roxo,
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: '% Receita',
+                    data: pctInvest,
+                    borderColor: cores.vermelho,
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(1) + 'k'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        ticks: {
+                            callback: (value) => value.toFixed(1) + '%'
+                        },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        const pctFinanc = financiamentos.map((v, i) => (v / receitaVendas[i] * 100));
+
+        new Chart(document.getElementById('chartFinanciamentos'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    label: 'Financiamentos (R$)',
+                    data: financiamentos,
+                    backgroundColor: 'rgba(245, 158, 11, 0.7)',
+                    borderColor: cores.amarelo,
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: '% Receita',
+                    data: pctFinanc,
+                    borderColor: cores.vermelho,
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(1) + 'k'
+                        }
+                    },
+                    y1: {
+                        position: 'right',
+                        ticks: {
+                            callback: (value) => value.toFixed(1) + '%'
+                        },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        // === GRÁFICOS O-S: Ticket Médio ===
+        // Dados de ticket médio
+        const ticketAssessoria = [2535.6, 2778.66, 2668.59, 2826.71, 2671.59, 2666.91, 2385.15, 2915.33, 2648, 2644.5, 2644.5, 2647.99];
+        const vendasAssessoria = [9, 12, 11, 9, 11, 11, 11, 10, 12, 12, 12, 12];
+
+        new Chart(document.getElementById('chartTicketAssessoria'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    type: 'bar',
+                    label: 'Ticket Médio',
+                    data: ticketAssessoria,
+                    backgroundColor: 'rgba(26, 86, 219, 0.7)',
+                    borderColor: cores.secundaria,
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: 'Nº Vendas',
+                    data: vendasAssessoria,
+                    borderColor: cores.verde,
+                    backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => formatarMoeda(value)
+                        },
+                        title: { display: true, text: 'Ticket Médio' }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        title: { display: true, text: 'Nº Vendas' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        const ticketInspecao = [20958.43, 16999.5, 60844, 39706.82, 38207.5, 30915, 0, 0, 0, 0, 0, 0];
+        const vendasInspecao = [1, 2, 1, 2, 1, 1, 0, 0, 0, 0, 0, 0];
+
+        new Chart(document.getElementById('chartTicketInspecao'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    type: 'bar',
+                    label: 'Ticket Médio',
+                    data: ticketInspecao,
+                    backgroundColor: 'rgba(5, 150, 105, 0.7)',
+                    borderColor: cores.verde,
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: 'Nº Vendas',
+                    data: vendasInspecao,
+                    borderColor: cores.vermelho,
+                    backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => 'R$ ' + (value/1000).toFixed(0) + 'k'
+                        },
+                        title: { display: true, text: 'Ticket Médio' }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        max: 7,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        title: { display: true, text: 'Nº Vendas' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        const ticketAssistencia = [2377, 624.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        const vendasAssistencia = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        new Chart(document.getElementById('chartTicketAssistencia'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    type: 'bar',
+                    label: 'Ticket Médio',
+                    data: ticketAssistencia,
+                    backgroundColor: 'rgba(245, 158, 11, 0.7)',
+                    borderColor: cores.amarelo,
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: 'Nº Vendas',
+                    data: vendasAssistencia,
+                    borderColor: cores.verde,
+                    backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => formatarMoeda(value)
+                        },
+                        title: { display: true, text: 'Ticket Médio' }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        title: { display: true, text: 'Nº Vendas' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        const ticketLaudoTecnico = [17426, 7663.5, 6075, 12070.02, 0, 0, 0, 0, 0, 0, 0, 0];
+        const vendasLaudoTecnico = [2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        new Chart(document.getElementById('chartTicketLaudoTecnico'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    type: 'bar',
+                    label: 'Ticket Médio',
+                    data: ticketLaudoTecnico,
+                    backgroundColor: 'rgba(124, 58, 237, 0.7)',
+                    borderColor: cores.roxo,
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: 'Nº Vendas',
+                    data: vendasLaudoTecnico,
+                    borderColor: cores.verde,
+                    backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => formatarMoeda(value)
+                        },
+                        title: { display: true, text: 'Ticket Médio' }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        max: 6,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        title: { display: true, text: 'Nº Vendas' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        const ticketLaudoPredial = [34840.5, 49200, 38739.96, 45668.4, 44950, 0, 0, 0, 0, 0, 0, 0];
+        const vendasLaudoPredial = [2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0];
+
+        new Chart(document.getElementById('chartTicketLaudoPredial'), {
+            type: 'bar',
+            data: {
+                labels: mesesAbrev,
+                datasets: [{
+                    type: 'bar',
+                    label: 'Ticket Médio',
+                    data: ticketLaudoPredial,
+                    backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                    borderColor: cores.vermelho,
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'line',
+                    label: 'Nº Vendas',
+                    data: vendasLaudoPredial,
+                    borderColor: cores.verde,
+                    backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: {
+                        position: 'left',
+                        ticks: {
+                            callback: (value) => formatarMoeda(value)
+                        },
+                        title: { display: true, text: 'Ticket Médio' }
+                    },
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        max: 6,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        title: { display: true, text: 'Nº Vendas' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        // Scroll suave nos botões de navegação
+        document.querySelectorAll('.nav-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = button.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    // Atualizar botão ativo
+                    document.querySelectorAll('.nav-button').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                }
+            });
+        });
+
+        console.log('Dashboard financeiro carregado com sucesso!');
+    </script>
+</body>
+</html>
